@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153522-8E80-oeis-a110454-distinct-partition-concatenation-zero-indices",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, concatenate the parts of each partition of $n$ into distinct positive integers, in every possible order, using their usual decimal representations. Let $a(n)$ be the largest composite value greater than $4$ that arises this way, and set $a(n)=0$ if no such value arises. Determine whether $a(n)=0$ holds exactly for $n\\in\\{1,2,4\\}$.",
+          "title": "Murthy’s conjecture on the zero indices of OEIS A110454",
+          "value": "The conjecture gives a precise criterion for which positive integers admit no composite decimal concatenation greater than four from a distinct partition."
+        },
+        "zh": {
+          "statement": "给定正整数 $n$，将 $n$ 分拆成若干两两不同的正整数。对每种这样的分拆，按所有可能的顺序拼接各部件的十进制表示。令 $a(n)$ 为所得数中大于 $4$ 的最大合数。若没有这样的数，则令 $a(n)=0$。试问 $a(n)=0$ 是否恰好在 $n\\in\\{1,2,4\\}$ 时成立？",
+          "title": "穆尔蒂关于 OEIS A110454 零下标的猜想",
+          "value": "这个猜想给出精确的判据，确定哪些正整数的互异分拆无法拼接出符合条件的十进制合数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Amarnath Murthy"
+        ],
+        "locator": "OEIS A110454, COMMENTS, “Conjecture a(n) = 0 only for n = 1, 2 and 4.” NAME defines the sequence and OFFSET starts at 1. DATA begins with 0, 0, 21, 0. The MAPLE routine supplies the strict cutoff at 4.",
+        "path": "README.md",
+        "prior_credit": "Amarnath Murthy proposed the conjecture in OEIS A110454. R. J. Mathar supplied the Maple enumeration with the strict cutoff at 4. Trureturing’s Lean theorem murthy_conjecture proves existence at every positive index outside the three exceptions and emptiness at all three exceptions.",
+        "revision": "e16fc5f76cdecb26ae93866b13d56d3bd2afb672",
+        "sha256": "9eb70a47f0fdf8f3f3e4140d273a8a023ce8d7abb3c5e390d0e8f0d954042283"
+      },
+      "state": "preparing",
+      "target_digest": "ed9a362e08bddf6b3ed768f5fa5b31e798c1ac69155e8e3fae224d4df86cd3dc"
+    }
+  }
 }

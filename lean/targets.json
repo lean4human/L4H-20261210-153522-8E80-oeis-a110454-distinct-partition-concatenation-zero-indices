@@ -24,6 +24,30 @@
           "value": "这个猜想给出精确的判据，确定哪些正整数的互异分拆无法拼接出符合条件的十进制合数。"
         }
       },
+      "review": {
+        "boundary_cases": "Singleton partitions are included at every positive index. Zero is outside the index domain, and the cutoff strictly excludes the value 4.",
+        "correspondence": {
+          "conclusion": "Eligible existence holds at every positive n outside 1, 2 and 4. The set of eligible values is empty at each of those three indices.",
+          "correspondence": "The finite eligible set is empty exactly when the sequence value is zero. The two conjuncts express the two directions of the resulting characterization.",
+          "definitions": "NAME defines a maximum with a zero default. MAPLE specifies full decimal blocks, permutations of distinct partitions, and the strict eligibility test.",
+          "hypotheses": "The index n is positive. A partition consists of mutually distinct positive parts summing to n. Candidates are composite decimal concatenations greater than 4.",
+          "reviewer": "site-review-idThrlysIjx09RCAkkzvN_1QyPimsNjnf530dCcv5VU",
+          "scope": "The COMMENTS conjecture is the single question. DATA gives its finite converse. The sequence definition, numerical table, example and cross-references support or contextualize that question.",
+          "source_statement": "OEIS A110454 COMMENTS gives Murthy’s zero-index conjecture. With OFFSET and the first four DATA terms it specifies the zero set on positive indices."
+        },
+        "dependencies": "The mathematical correspondence uses the decimal digit round trip, finite enumeration by powersets and permutations, and positivity of the maximum of a nonempty eligible set.",
+        "domains": "The indices and concatenation values are natural numbers. The first conjunct guards n by 1 ≤ n, and membership in the exceptional set gives positivity in the second.",
+        "evidence": {
+          "audit_sha256": "8c5aa7ee6cc1988bc8dad0c615124896b60bc92ce8b25c69887ec200fa8fe885",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f03ea4c65082f92365f919293d03061d881e578cd73f7ca3df7457a01d52eac9"
+        },
+        "nonvacuity": "Every positive n has the singleton partition. Both zero and nonzero sequence values occur in the DATA prefix 0, 0, 21, 0.",
+        "preparer": "site-publication-e16fc5f76cdecb26ae93866b13d56d3bd2afb672",
+        "reviewer": "site-review-idThrlysIjx09RCAkkzvN_1QyPimsNjnf530dCcv5VU",
+        "source_sha256": "9eb70a47f0fdf8f3f3e4140d273a8a023ce8d7abb3c5e390d0e8f0d954042283",
+        "target_digest": "ed9a362e08bddf6b3ed768f5fa5b31e798c1ac69155e8e3fae224d4df86cd3dc"
+      },
       "source": {
         "authors": [
           "Amarnath Murthy"
@@ -34,7 +58,7 @@
         "revision": "e16fc5f76cdecb26ae93866b13d56d3bd2afb672",
         "sha256": "9eb70a47f0fdf8f3f3e4140d273a8a023ce8d7abb3c5e390d0e8f0d954042283"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ed9a362e08bddf6b3ed768f5fa5b31e798c1ac69155e8e3fae224d4df86cd3dc"
     }
   }

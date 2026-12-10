@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, concatenate the parts of each partition of $n$ into distinct positive integers, in every possible order, using their usual decimal representations.",
+      "id": "positive-distinct-partitions",
+      "lean_fragment": "((((Finset.range (n + 1)).erase 0).powerset.filter fun parts => parts.sum id = n).biUnion\n    fun parts => parts.sort.permutations.toFinset.image a110454DecimalConcatenation)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each part contributes its entire decimal representation without leading zeros.",
+      "id": "decimal-blocks",
+      "lean_fragment": "Nat.ofDigits 10 (parts.reverse.flatMap (Nat.digits 10))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the largest composite value greater than $4$ that arises this way, and set $a(n)=0$ if no such value arises.",
+      "id": "eligibility-and-zero",
+      "lean_fragment": "(∀ n : ℕ, 1 ≤ n → n ∉ ({1, 2, 4} : Finset ℕ) →\n    ∃ m ∈ a110454Concatenations n, 4 < m ∧ ¬ Nat.Prime m) ∧\n  ∀ n ∈ ({1, 2, 4} : Finset ℕ),\n    (a110454Concatenations n).filter (fun m => 4 < m ∧ ¬ Nat.Prime m) = ∅",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether $a(n)=0$ holds exactly for $n\\in\\{1,2,4\\}$.",
+      "id": "nonexceptional-existence",
+      "lean_fragment": "(∀ n : ℕ, 1 ≤ n → n ∉ ({1, 2, 4} : Finset ℕ) →\n    ∃ m ∈ a110454Concatenations n, 4 < m ∧ ¬ Nat.Prime m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine whether $a(n)=0$ holds exactly for $n\\in\\{1,2,4\\}$.",
+      "id": "exceptional-emptiness",
+      "lean_fragment": "∀ n ∈ ({1, 2, 4} : Finset ℕ),\n    (a110454Concatenations n).filter (fun m => 4 < m ∧ ¬ Nat.Prime m) = ∅",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e16fc5f76cdecb26ae93866b13d56d3bd2afb672",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition characterizes the zero indices over all positive integers by proving eligible existence away from 1, 2 and 4 and empty eligible sets at those three indices.",
+      "credit": "Amarnath Murthy stated the conjecture in OEIS A110454 in 2005. R. J. Mathar supplied the MAPLE enumeration in 2008. Trureturing’s fixed Lean declaration proves both conjuncts.",
+      "motivation": "The sequence records the largest eligible decimal concatenation from a distinct partition. Its zero indices record exactly when the search has no eligible value.",
+      "statement": "For a positive integer $n$, concatenate the parts of each partition of $n$ into distinct positive integers, in every possible order, using their usual decimal representations. Let $a(n)$ be the largest composite value greater than $4$ that arises this way, and set $a(n)=0$ if no such value arises. Determine whether $a(n)=0$ holds exactly for $n\\in\\{1,2,4\\}$.",
+      "title": "Murthy’s conjecture on the zero indices of OEIS A110454"
+    },
+    "zh": {
+      "contribution": "冻结命题刻画全部正整数下标。在一、二、四之外要求存在合格值，并在这三个下标处要求合格值集合为空。",
+      "credit": "阿马纳特·穆尔蒂于 2005 年在 OEIS A110454 提出猜想。R. J. Mathar 于 2008 年提供 MAPLE 枚举程序。Trureturing 的固定 Lean 定理证明两个合取项。",
+      "motivation": "该数列记录互异分拆可以拼出的最大合格十进制值。零下标恰好对应没有合格拼接值的情形。",
+      "statement": "给定正整数 $n$，将 $n$ 分拆成若干两两不同的正整数。对每种这样的分拆，按所有可能的顺序拼接各部件的十进制表示。令 $a(n)$ 为所得数中大于 $4$ 的最大合数。若没有这样的数，则令 $a(n)=0$。试问 $a(n)=0$ 是否恰好在 $n\\in\\{1,2,4\\}$ 时成立？",
+      "title": "穆尔蒂关于 OEIS A110454 零下标的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153522-8E80-oeis-a110454-distinct-partition-concatenation-zero-indices",
+  "review_scope": {
+    "boundary_cases": "Singleton partitions are included at every positive index. Zero is outside the index domain, and the cutoff strictly excludes the value 4.",
+    "correspondence": {
+      "conclusion": "Eligible existence holds at every positive n outside 1, 2 and 4. The set of eligible values is empty at each of those three indices.",
+      "correspondence": "The finite eligible set is empty exactly when the sequence value is zero. The two conjuncts express the two directions of the resulting characterization.",
+      "definitions": "NAME defines a maximum with a zero default. MAPLE specifies full decimal blocks, permutations of distinct partitions, and the strict eligibility test.",
+      "hypotheses": "The index n is positive. A partition consists of mutually distinct positive parts summing to n. Candidates are composite decimal concatenations greater than 4.",
+      "reviewer": "site-review-idThrlysIjx09RCAkkzvN_1QyPimsNjnf530dCcv5VU",
+      "scope": "The COMMENTS conjecture is the single question. DATA gives its finite converse. The sequence definition, numerical table, example and cross-references support or contextualize that question.",
+      "source_statement": "OEIS A110454 COMMENTS gives Murthy’s zero-index conjecture. With OFFSET and the first four DATA terms it specifies the zero set on positive indices."
+    },
+    "dependencies": "The mathematical correspondence uses the decimal digit round trip, finite enumeration by powersets and permutations, and positivity of the maximum of a nonempty eligible set.",
+    "domains": "The indices and concatenation values are natural numbers. The first conjunct guards n by 1 ≤ n, and membership in the exceptional set gives positivity in the second.",
+    "nonvacuity": "Every positive n has the singleton partition. Both zero and nonzero sequence values occur in the DATA prefix 0, 0, 21, 0.",
+    "preparer": "site-publication-e16fc5f76cdecb26ae93866b13d56d3bd2afb672",
+    "reviewer": "site-review-idThrlysIjx09RCAkkzvN_1QyPimsNjnf530dCcv5VU",
+    "source_sha256": "9eb70a47f0fdf8f3f3e4140d273a8a023ce8d7abb3c5e390d0e8f0d954042283",
+    "target_digest": "ed9a362e08bddf6b3ed768f5fa5b31e798c1ac69155e8e3fae224d4df86cd3dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Amarnath Murthy"
+    ],
+    "locator": "OEIS A110454, COMMENTS, “Conjecture a(n) = 0 only for n = 1, 2 and 4.” NAME defines the sequence and OFFSET starts at 1. DATA begins with 0, 0, 21, 0. The MAPLE routine supplies the strict cutoff at 4.",
+    "path": "README.md",
+    "prior_credit": "Amarnath Murthy proposed the conjecture in OEIS A110454. R. J. Mathar supplied the Maple enumeration with the strict cutoff at 4. Trureturing’s Lean theorem murthy_conjecture proves existence at every positive index outside the three exceptions and emptiness at all three exceptions.",
+    "revision": "e16fc5f76cdecb26ae93866b13d56d3bd2afb672",
+    "sha256": "9eb70a47f0fdf8f3f3e4140d273a8a023ce8d7abb3c5e390d0e8f0d954042283"
+  },
+  "source_digest": "9eb70a47f0fdf8f3f3e4140d273a8a023ce8d7abb3c5e390d0e8f0d954042283",
+  "sources": {
+    "README.md": {
+      "sha256": "9eb70a47f0fdf8f3f3e4140d273a8a023ce8d7abb3c5e390d0e8f0d954042283"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Concatenate the decimal representations of the parts in their listed order. -/\ndef a110454DecimalConcatenation (parts : List ℕ) : ℕ :=\n  Nat.ofDigits 10 (parts.reverse.flatMap (Nat.digits 10))\n\n/-- The decimal values from all orderings of all distinct partitions of n. -/\ndef a110454Concatenations (n : ℕ) : Finset ℕ :=\n  ((((Finset.range (n + 1)).erase 0).powerset.filter fun parts => parts.sum id = n).biUnion\n    fun parts => parts.sort.permutations.toFinset.image a110454DecimalConcatenation)\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 1 ≤ n → n ∉ ({1, 2, 4} : Finset ℕ) →\n    ∃ m ∈ a110454Concatenations n, 4 < m ∧ ¬ Nat.Prime m) ∧\n  ∀ n ∈ ({1, 2, 4} : Finset ℕ),\n    (a110454Concatenations n).filter (fun m => 4 < m ∧ ¬ Nat.Prime m) = ∅\n",
+    "state": "preparing",
+    "target_digest": "ed9a362e08bddf6b3ed768f5fa5b31e798c1ac69155e8e3fae224d4df86cd3dc"
+  },
+  "target_id": "proposition"
+}

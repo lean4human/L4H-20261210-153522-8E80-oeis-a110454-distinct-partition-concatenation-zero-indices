@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For every positive n the singleton set containing n survives the sum filter. The empty set has sum zero.",
+      "clause": "positive-distinct-partitions",
+      "conclusion": "The union of the images of all permutations gives every permitted concatenation as a finite set of values.",
+      "definitions": "The powerset of the positive naturals through n enumerates sets of distinct parts. The sum filter gives exactly the partitions of n.",
+      "dependencies": "The correspondence uses Finset.range, erase, powerset, sum, biUnion and the list of permutations of the sorted parts.",
+      "hypotheses": "The index is positive, every part is positive, and the parts sum to n. Each part is therefore at most n.",
+      "nonvacuity": "Every positive index admits the one-part partition, so the concatenation enumeration has at least one candidate before filtering.",
+      "quantifiers": "For each positive natural n, the enumeration covers every distinct partition of n and every order of its parts.",
+      "scope_and_credit": "The OEIS NAME specifies distinct partitions. Mathar’s MAPLE routine iterates over all permutations and retains singleton partitions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The single block of a one-part partition gives n itself. Interior zero digits in a multi-digit part occur in their original places.",
+      "clause": "decimal-blocks",
+      "conclusion": "Nat.ofDigits reconstructs the natural number whose usual decimal digits concatenate the listed parts in their stated order.",
+      "definitions": "Nat.digits gives a least-significant-first block. Reversing the list of blocks places the last listed part at the lowest place values.",
+      "dependencies": "The decimal conversion uses Nat.digits and Nat.ofDigits at base ten. MAPLE catL scales by the length of the appended block.",
+      "hypotheses": "All parts in the enumeration are positive, giving nonempty decimal blocks with the usual no-leading-zero convention.",
+      "nonvacuity": "The digit conversion applies to the singleton partition at every positive index and to all ordered partitions that pass the sum filter.",
+      "quantifiers": "Each part in every ordered partition contributes one complete block of base-ten digits.",
+      "scope_and_credit": "Mathar’s catL starts at the right end of the Maple list. All permutations are enumerated, so reversing that convention preserves the set of values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty set receives the value zero by the source convention. The strict cutoff excludes 4 even when 4 occurs as a singleton concatenation.",
+      "clause": "eligibility-and-zero",
+      "conclusion": "A nonempty eligible set has a positive maximum. Thus a(n) is zero exactly when that set is empty, which gives the correspondence to the two Lean obligations.",
+      "definitions": "The predicate 4 < m ∧ ¬ Nat.Prime m says m is composite and strictly exceeds four. Each element of the filtered finite set is positive.",
+      "dependencies": "The calculation uses the finiteness of a110454Concatenations, the positivity forced by the cutoff, and the equivalence of nonprimality and compositeness above four.",
+      "hypotheses": "The value m arises from the partition and decimal definitions, and Mathar’s strict cutoff excludes four itself.",
+      "nonvacuity": "The supplied DATA has an eligible value at n = 3 and zeros at n = 1, 2 and 4, exhibiting both outcomes of the convention.",
+      "quantifiers": "For each positive n the maximum is taken over every eligible concatenation value for n, with a specified value when that set is empty.",
+      "scope_and_credit": "The zero and maximum convention comes from OEIS NAME. Mathar’s MAPLE test fixes eligibility. The conjecture concerns zeros of this sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifier excludes zero through the positivity guard. The first index covered is 3, and every index from 5 onward is also covered.",
+      "clause": "nonexceptional-existence",
+      "conclusion": "Eligible existence forces a(n) to be positive and expresses the contrapositive of Murthy’s statement that zeros occur only at the given indices.",
+      "definitions": "An existential witness m is a value in the finite concatenation set that satisfies both the strict size test and the nonprimality test.",
+      "dependencies": "The translation from an eligible witness to a nonzero value uses positivity of all eligible values and the finite maximum convention.",
+      "hypotheses": "The quantified index is positive and distinct from each of 1, 2 and 4. There is no upper bound on the index.",
+      "nonvacuity": "Index 3 satisfies both guards and OEIS DATA records the positive eligible maximum 21 at this index.",
+      "quantifiers": "The first conjunct quantifies over every natural n, with the positive guard 1 ≤ n and exclusion from the finite set of exceptional indices.",
+      "scope_and_credit": "The unbounded implication is the conjectural part of Murthy’s COMMENTS, interpreted on the positive domain specified by OFFSET.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "OFFSET starts at 1 and DATA starts with 0, 0, 21, 0. The three zeros therefore occur at precisely the indicated positions within this prefix.",
+      "clause": "exceptional-emptiness",
+      "conclusion": "The eligible set is empty at each exceptional index, so a(n) equals zero there by the source convention.",
+      "definitions": "Filtering the finite set by the same eligibility predicate retains exactly the decimal concatenations relevant to a(n).",
+      "dependencies": "The empty-set conclusion uses the same concatenation and eligibility definitions as the existence conjunct. The zero-value interpretation uses NAME.",
+      "hypotheses": "Membership in the displayed finite set gives positivity and identifies the exceptional indices to which this conclusion applies.",
+      "nonvacuity": "All three exceptional indices exist in the domain and each has at least its singleton partition before the eligibility filter.",
+      "quantifiers": "The second conjunct quantifies over each of the three natural indices in the finite set containing 1, 2 and 4.",
+      "scope_and_credit": "The DATA supplies the converse at the exceptional indices. The frozen target and the fixed Trureturing theorem both include this finite side.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f03ea4c65082f92365f919293d03061d881e578cd73f7ca3df7457a01d52eac9",
+  "repository": "lean4human/L4H-20261210-153522-8E80-oeis-a110454-distinct-partition-concatenation-zero-indices",
+  "reviewer_operation": "site-review-idThrlysIjx09RCAkkzvN_1QyPimsNjnf530dCcv5VU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the OEIS NAME, OFFSET, COMMENTS, DATA and MAPLE blocks against the frozen README and Target.lean. The powerset sum filter and permutations give exactly the distinct positive partitions with all orders, and the decimal digit definition preserves the full blocks. The strict composite eligibility predicate gives zero exactly for an empty filtered set. The universal first conjunct expresses the COMMENTS implication via its contrapositive, and the second includes the three exceptional zeros supplied by DATA. The table, example and adjacent sequence links contain no additional independent question in this entry. The fixed Trureturing declaration has both conjuncts, and the saved prior-solution citation refers to that declaration.",
+  "source_digest": "9eb70a47f0fdf8f3f3e4140d273a8a023ce8d7abb3c5e390d0e8f0d954042283",
+  "target_id": "proposition"
+}
